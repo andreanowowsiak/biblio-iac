@@ -1,0 +1,6 @@
+segredos/*
+!segredos/.gitkeep
+copias/*
+!copias/.gitkeep
+.vscode/
+.env
