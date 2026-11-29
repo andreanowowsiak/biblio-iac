@@ -1,0 +1,27 @@
+services:
+  bd:
+    profiles:
+      - bd-local
+
+  web:
+    environment:
+      CONTORNO: producion
+      DB_HOST: ${BD_HOST_PROD:?BD_HOST_PROD non definido}
+
+    depends_on: !reset []
+
+    networks: !override
+      - front
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+
+secrets:
+  bd_password:
+    file: ./segredos/bd_password_prod.txt
