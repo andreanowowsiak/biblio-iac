@@ -3,4 +3,3 @@ segredos/*
 copias/*
 !copias/.gitkeep
 .vscode/
-.env
