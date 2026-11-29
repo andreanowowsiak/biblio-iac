@@ -9,18 +9,32 @@ services:
       DB_HOST: ${BD_HOST_PROD:?BD_HOST_PROD non definido}
 
     depends_on: !reset []
-
     networks: !override
       - front
-
     extra_hosts:
       - "host.docker.internal:host-gateway"
-
     deploy:
       resources:
         limits:
           cpus: "0.5"
           memory: 256M
+  phpmyadmin:
+    environment:
+      PMA_HOST: ${BD_HOST_PROD:?BD_HOST_PROD non definido}
+    depends_on: !reset []
+    networks: !override
+      - front
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  copia:
+    environment:
+      BD_HOST: ${BD_HOST_PROD:?BD_HOST_PROD non definido}
+    depends_on: !reset []
+    networks: !override
+      - front
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
 secrets:
   bd_password:
